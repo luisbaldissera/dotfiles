@@ -19,8 +19,7 @@ Last baseline import: 2026-10-30 from `~/.tmux.conf` on Arch Linux.
 - Visual selection, `y`, and mouse drag completion pipe copied text to Wayland through `wl-copy`.
 - `C-a a` focuses the workmux agent sidebar in the current window, starting the sidebar first when needed.
 - `C-a w` uses tmux's native session/window tree; there are no `C-a w`, `C-a W`, or `C-a L` workmux bindings. Pane navigation remains exclusively under `C-w`.
-- Laio is the session-management interface. `C-a S` opens Laio's 50-column by 16-row configuration picker, which lists active and available Laio sessions and can start or switch to the selection. The binding is global, so it is also available from ordinary tmux sessions.
-- Sessions started by Laio additionally inject upstream's `prefix M-l` binding at runtime, which resolves to `C-a M-l` and opens the same picker.
+- `C-a S` opens tmux's built-in session picker with `choose-tree -Zs`.
 - TPM declares only `tmux-plugins/tpm` and `tmux-plugins/tmux-sensible` and initializes TPM at the end of the file. tmux does not manage a color theme.
 
 ## Operational notes
@@ -28,6 +27,5 @@ Last baseline import: 2026-10-30 from `~/.tmux.conf` on Arch Linux.
 - Clipboard integration requires `wl-copy`, normally provided by Arch's `wl-clipboard` package.
 - Plugin installation and updates are managed by TPM, not by `sync.sh`.
 - The workmux bindings require `workmux` on tmux's `PATH`. Agent registration requires the Codex/Claude Code hooks installed separately through workmux setup; see `../workmux/` for the managed workflow.
-- Laio installation and session definitions are managed outside this component. `C-a S` requires `laio` on tmux's `PATH`; ordinary tmux sessions receive this repository binding but do not receive Laio's runtime-only `C-a M-l` alias.
 - The workmux worktree dashboard remains available from the `workmux dashboard --tab worktrees` CLI command but has no tmux shortcut.
 - The repository contains configuration only; runtime state, sockets, logs, and plugins stay outside it.

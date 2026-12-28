@@ -24,6 +24,7 @@ Last baseline import: 2026-10-30 from the working tree at `~/.config/nvim` on Ar
 - `vim-tmux-navigator` is pinned in `lazy-lock.json` and maps only `Ctrl-w` followed by `h/j/k/l` or an arrow key. It uses native Neovim window movement when a split exists in that direction and hands navigation to tmux only at the editor boundary; the plugin's bare `Ctrl-h/j/k/l` and `Ctrl-\\` defaults are disabled.
 - Neovim 0.11-style LSP definitions live under `lsp/`; current named configurations include Copilot, LemMinX, Lua LS, and rust-analyzer.
 - Custom behavior is split between Lua modules under `lua/` and legacy Vimscript under `plugin/` plus `config.vim`.
+- The custom `lua/config/makeprg` runner uses Overseer to build on save, opens the quickfix only for failures, and closes it after a successful build leaves no parsed errors.
 - Personal Neorg material and snippets are stored within the configuration tree and are therefore managed by the repository.
 - `plugin/openai.vim` contains only a placeholder key and reads a real key from `OPENAI_API_KEY` at runtime; credentials must remain outside the repository.
 
@@ -32,4 +33,3 @@ Last baseline import: 2026-10-30 from the working tree at `~/.config/nvim` on Ar
 - A first startup in an empty data directory can clone `lazy.nvim` and install plugins, so full startup validation may use the network and mutate XDG data/cache locations.
 - Mason-managed tools and plugin installations are runtime dependencies, not repository contents.
 - Sync mirrors the repository tree and removes stale managed destination files while preserving a destination `.git/` directory.
-

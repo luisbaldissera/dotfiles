@@ -18,6 +18,7 @@ function M.run_background_build(cmd, efm, task_name)
 				"on_output_quickfix",
 				errorformat = efm,
 				open_on_exit = "failure", -- Automatically opens quickfix window ONLY if compilation fails
+				close = true, -- Close the quickfix when a successful build has no errors
 				open_height = 8,
 			},
 		},

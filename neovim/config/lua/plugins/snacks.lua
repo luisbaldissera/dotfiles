@@ -77,13 +77,5 @@ return {
 			desc = "Git checkout",
 			mode = { "n" },
 		},
-		{
-			"<leader>gl",
-			function()
-				Snacks.picker.git_log()
-			end,
-			desc = "Git log",
-			mode = { "n" },
-		},
 	},
 }

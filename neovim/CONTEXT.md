@@ -26,8 +26,13 @@ Last baseline import: 2026-10-30 from the working tree at `~/.config/nvim` on Ar
 - Custom behavior is split between Lua modules under `lua/` and legacy Vimscript under `plugin/` plus `config.vim`.
 - The custom `lua/config/makeprg` runner uses Overseer to build on save, opens the quickfix only for failures, and closes it after a successful build leaves no parsed errors.
 - Neogit enables Diffview integration and maps Enter in `NeogitLogView` to open the selected commit in Diffview; `NeogitCommitView` remains available for file-level navigation.
+- Neogit status and log buffers use the tab labels `git-status` and `git-log`.
 - Diffview maps `q` in its main diff buffers to close the current Diffview tab.
-- Diffview automatically opens its commit-log panel for commit-specific views, showing the full message, author, and timestamp.
+- Diffview appends the full message, author, and timestamp to its file panel for commit-specific views.
+- Commit metadata in the Diffview file panel wraps at the panel width with line breaks and indentation.
+- Commit-specific Diffview tabs use the seven-character commit SHA as their tab label.
+- Diffview provides `<leader>gL` for the current file's history and `<leader>gl` for repository history; visual-mode `<leader>gl` limits history to the selected lines.
+- Diffview file-history panels close their entire tab with `q` and use `History: <filename>` as the tab label, or `History: Repository` for unscoped history.
 - Personal Neorg material and snippets are stored within the configuration tree and are therefore managed by the repository.
 - `plugin/openai.vim` contains only a placeholder key and reads a real key from `OPENAI_API_KEY` at runtime; credentials must remain outside the repository.
 

@@ -26,6 +26,7 @@ The root agent is the dotfiles coordinator. When the user asks for the `dotfiles
 | Neovim options, mappings, plugins, LSP, formatting, debugging | `neovim` | `neovim/` |
 | workmux installation, global defaults, worktrees, pane orchestration | `workmux` | `workmux/` |
 | Zsh startup, PATH and environment, aliases, functions, completion, prompts | `zsh` | `zsh/` |
+| Hyprland compositor behavior, keybindings, plugins, monitors, and rules | `hyprland` | `hyprland/` |
 
 The `dotfiles` custom agent coordinates requests that cross these boundaries.
 

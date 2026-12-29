@@ -1,6 +1,6 @@
 # Arch Linux configuration agents
 
-This repository contains five independently scoped Codex work areas. Each component keeps its managed configuration in `config/`, deployment logic in `sync.sh`, current-state notes in `CONTEXT.md`, and architectural decisions in `decisions/`.
+This repository contains six independently scoped Codex work areas. Each component keeps its managed configuration in `config/`, deployment logic in `sync.sh`, current-state notes in `CONTEXT.md`, and architectural decisions in `decisions/`.
 
 | Component | Repository source | System destination |
 | --- | --- | --- |
@@ -9,6 +9,7 @@ This repository contains five independently scoped Codex work areas. Each compon
 | Neovim | `neovim/config/` | `${XDG_CONFIG_HOME:-~/.config}/nvim/` |
 | workmux | `workmux/config/config.yaml` | `${XDG_CONFIG_HOME:-~/.config}/workmux/config.yaml` |
 | Zsh | `zsh/config/zprofile`, `zsh/config/zshrc` | `~/.zprofile`, `~/.zshrc` |
+| Hyprland | `hyprland/config/` | `${XDG_CONFIG_HOME:-~/.config}/hypr/` |
 
 ## Use a specialist agent
 
@@ -39,6 +40,7 @@ The project defines custom agents in `.codex/agents/`:
 | `neovim` | Owns changes under `neovim/` |
 | `workmux` | Owns changes under `workmux/` |
 | `zsh` | Owns changes under `zsh/` |
+| `hyprland` | Owns changes under `hyprland/` |
 
 Independent component tasks may run in parallel. Each specialist edits only its own directory, while the coordinator owns root documentation, aggregate scripts, and agent configuration. Deployment still requires an explicit request.
 
@@ -55,6 +57,7 @@ Each sync script is one-way: repository to system. Preview first:
 ./neovim/sync.sh --dry-run
 ./workmux/sync.sh --dry-run
 ./zsh/sync.sh --dry-run
+./hyprland/sync.sh --dry-run
 ```
 
 Run `./sync_all.sh` to deploy every component, or run an individual component script. Arguments passed to `sync_all.sh` are forwarded to every component script. Existing managed configuration is backed up below `${XDG_STATE_HOME:-~/.local/state}/config-agents/backups/` whenever a change is detected. Pass `--no-backup` only when a backup is intentionally unnecessary.
@@ -64,6 +67,8 @@ Neovim sync mirrors the managed tree and removes stale managed files from the de
 The workmux sync script installs the binary with `cargo install workmux` when it is missing, exposes Cargo's binary through `~/.local/bin/workmux` when `~/.cargo/bin` is not on `PATH`, then deploys the global configuration. Project-specific `.workmux.yaml` files remain in their respective project repositories.
 
 Zsh sync manages only `.zprofile` and `.zshrc`. It deliberately excludes history, completion dumps, installed frameworks and plugins, caches, and `${XDG_CONFIG_HOME:-~/.config}/zsh/secrets.zsh`. Copy `zsh/secrets.example.zsh` to that local secrets path and populate it outside Git when shell-exported credentials are required.
+
+Hyprland sync mirrors managed files into `${XDG_CONFIG_HOME:-~/.config}/hypr/` without deleting unmanaged files. Hyprland plugin binaries and runtime state remain outside the repository; plugin configuration belongs under `hyprland/config/` and is deployed by the sync script.
 
 ## Codex and Claude Code in tmux
 

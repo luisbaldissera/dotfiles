@@ -23,6 +23,7 @@ Last baseline import: 2026-10-30 from `~/.tmux.conf` on Arch Linux.
 - `C-a S` opens tmux's built-in session picker with `choose-tree -Zs`.
 - TPM declares `tmux-plugins/tpm`, `tmux-plugins/tmux-sensible`, `egel/tmux-gruvbox`, and `fabioluciano/tmux-powerkit`, then initializes TPM at the end of the file.
 - `tmux-gruvbox` loads its `dark` palette before PowerKit to style the surrounding tmux interface, including pane borders, messages, alerts, and the clock. PowerKit then owns the status bar using its Gruvbox Dark theme and the `datetime`, `battery`, `cpu`, `memory`, `git`, and `hostname` modules. Workmux's native agent markers remain enabled for its per-window status integration.
+- PowerKit's session segment shows `💬 N` for agents waiting for input and `🤖 N` for working agents in other sessions on the same tmux server. The counts use Workmux's default pane markers and appear only when nonzero.
 
 ## Operational notes
 

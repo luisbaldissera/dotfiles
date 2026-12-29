@@ -25,6 +25,9 @@ Last baseline import: 2026-10-30 from the working tree at `~/.config/nvim` on Ar
 - Neovim 0.11-style LSP definitions live under `lsp/`; current named configurations include Copilot, LemMinX, Lua LS, and rust-analyzer.
 - Custom behavior is split between Lua modules under `lua/` and legacy Vimscript under `plugin/` plus `config.vim`.
 - The custom `lua/config/makeprg` runner uses Overseer to build on save, opens the quickfix only for failures, and closes it after a successful build leaves no parsed errors.
+- Neogit enables Diffview integration and maps Enter in `NeogitLogView` to open the selected commit in Diffview; `NeogitCommitView` remains available for file-level navigation.
+- Diffview maps `q` in its main diff buffers to close the current Diffview tab.
+- Diffview automatically opens its commit-log panel for commit-specific views, showing the full message, author, and timestamp.
 - Personal Neorg material and snippets are stored within the configuration tree and are therefore managed by the repository.
 - `plugin/openai.vim` contains only a placeholder key and reads a real key from `OPENAI_API_KEY` at runtime; credentials must remain outside the repository.
 
